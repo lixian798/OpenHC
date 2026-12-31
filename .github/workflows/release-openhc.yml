@@ -15,38 +15,50 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - name: Publish OpenHC v0.3.29-fusion-dashboard
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Download source archive
         run: |
           set -euo pipefail
           SRC=/tmp/openhc-src.zip
-          APK=/tmp/OpenHC-0.3.29-fusion-dashboard.apk
           for i in 1 2 3 4 5; do
             curl -fsSL --connect-timeout 20 --max-time 120 -o "$SRC" "https://aka.doubaocdn.com/s/8a9ju1j6V3" || true
-            if echo "2e84b91d6abae96eb77b70742fa6f0f5c6397d01cb2f6ffc870c8d11c439f772  $SRC" | sha256sum -c -; then break; fi
+            if echo "2e84b91d6abae96eb77b70742fa6f0f5c6397d01cb2f6ffc870c8d11c439f772  $SRC" | sha256sum -c -; then exit 0; fi
             echo "source zip download incomplete, retry $i"; sleep 3
           done
           echo "2e84b91d6abae96eb77b70742fa6f0f5c6397d01cb2f6ffc870c8d11c439f772  $SRC" | sha256sum -c -
+      - name: Download APK
+        run: |
+          set -euo pipefail
+          APK=/tmp/OpenHC-0.3.29-fusion-dashboard.apk
           for i in 1 2 3 4 5; do
             curl -fsSL --connect-timeout 20 --max-time 120 -o "$APK" "https://aka.doubaocdn.com/s/z3OuxjVK7T" || true
-            if echo "497f5a7fa3b8748fc82e47c4555231d80de054a262f276ff39bd83211905bd8f  $APK" | sha256sum -c -; then break; fi
+            if echo "497f5a7fa3b8748fc82e47c4555231d80de054a262f276ff39bd83211905bd8f  $APK" | sha256sum -c -; then exit 0; fi
             echo "apk download incomplete, retry $i"; sleep 3
           done
           echo "497f5a7fa3b8748fc82e47c4555231d80de054a262f276ff39bd83211905bd8f  $APK" | sha256sum -c -
+      - name: Import source files
+        run: |
+          set -euo pipefail
           rm -rf /tmp/openhc-src
           mkdir -p /tmp/openhc-src
-          unzip -q "$SRC" -d /tmp/openhc-src
+          unzip -q /tmp/openhc-src.zip -d /tmp/openhc-src
           cp -a /tmp/openhc-src/. .
           chmod +x gradlew
+      - name: Commit and push source
+        run: |
+          set -euo pipefail
           rm -rf .github/workflows/release-openhc.yml .release-trigger
           git config user.name "lixian798"
           git config user.email "3099347479@qq.com"
           git add -A
           git commit -m "OpenHC 安卓4 融合定制版 0.3.29-fusion-dashboard（375）"
           git push origin HEAD:main
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
           ASSET="OpenHC-0.3.29-fusion-dashboard.apk"
-          cp "$APK" "./$ASSET"
+          cp "/tmp/$ASSET" "./$ASSET"
           ( cd /tmp && sha256sum "$ASSET" ) > "./$ASSET.sha256"
           cat > /tmp/notes.md <<'EOF'
           ## OpenHC · 安卓4 融合定制版 v0.3.29-fusion-dashboard（375）
