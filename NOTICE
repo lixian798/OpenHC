@@ -1,0 +1,26 @@
+OpenHC · 安卓4 融合定制版 notice
+Copyright (C) 2026 OpenHC contributors and derivative authors
+
+This repository is a modified derivative of OpenHC:
+  Origin: GGBondLab/OpenHC <https://github.com/GGBondLab/OpenHC>
+  Copyright 2026 GGBondLab and OpenHC contributors
+  Android 4 branch reference: LinkeZhang/OpenHC
+    <https://github.com/LinkeZhang/OpenHC>
+  Android 4 external USB Bluetooth derivative reference:
+    hollisafk/OpenHC-android4-usbbt
+    <https://github.com/hollisafk/OpenHC-android4-usbbt>
+
+Upstream license: GNU General Public License v3.0 (GPL-3.0-only).
+See LICENSE for the full license text and docs/THIRD_PARTY_NOTICES.md for
+third-party notices and licenses.
+
+This repository is a derivative customization, not the upstream author's
+official release. Changes were made in 2026-12, including the fusion
+dashboard home screen, display/audio/call settings updates, Android 4
+compatibility work, and performance/resource cleanup. See CHANGELOG.md and
+FORK_NOTES.md for the modification history and details.
+
+All upstream copyright notices and license terms are retained. This notice
+does not replace or modify the GPL-3.0-only license. HiCar is a trademark of
+Huawei Technologies Co., Ltd.; this project is not affiliated with or
+endorsed by Huawei or any automaker.

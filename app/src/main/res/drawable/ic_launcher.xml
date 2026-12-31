@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 图标：浅蓝圆角方形底（圆角与桌面统一图标外框一致）+ 手机 + 车机屏幕两个圆角矩形。 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <path
+        android:fillColor="#64B5F6"
+        android:pathData="M10.84,0H37.16A10.84,10.84 0 0 1,48 10.84V37.16A10.84,10.84 0 0 1,37.16 48H10.84A10.84,10.84 0 0 1,0 37.16V10.84A10.84,10.84 0 0 1,10.84 0Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M10,16h20a2,2 0,0 1,2 2v12a2,2 0,0 1,-2 2h-20a2,2 0,0 1,-2 -2v-12a2,2 0,0 1,2 -2z" />
+    <path
+        android:fillColor="#90CAF9"
+        android:pathData="M33,12h5a2,2 0,0 1,2 2v16a2,2 0,0 1,-2 2h-5a2,2 0,0 1,-2 -2v-16a2,2 0,0 1,2 -2z" />
+</vector>
