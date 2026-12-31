@@ -41,12 +41,12 @@ jobs:
           rm -rf /tmp/openhc-src
           mkdir -p /tmp/openhc-src
           unzip -q /tmp/openhc-src.zip -d /tmp/openhc-src
+          rm -rf /tmp/openhc-src/.github/workflows
           cp -a /tmp/openhc-src/. .
           chmod +x gradlew
       - name: Commit and push source
         run: |
           set -euo pipefail
-          rm -rf .github/workflows/release-openhc.yml .release-trigger
           git config user.name "lixian798"
           git config user.email "3099347479@qq.com"
           git add -A
